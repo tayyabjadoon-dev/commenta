@@ -1,48 +1,68 @@
-# LinkedIn Mood Reply AI (Chrome extension)
+# Commenta — AI-Powered LinkedIn Comment & Reply Assistant
 
-LinkedIn ke comment box, reply box, chat box, connection-note box aur post box ke paas ek **✨ AI** button aata hai. Click karo (ya `Alt+Shift+L`) to chat/comment ke bagal mein hi panel khulta hai:
+Commenta is a Chrome extension that helps you write thoughtful, natural-sounding comments and replies on LinkedIn. It brings an AI writing assistant directly into your LinkedIn workflow, so you can create a response that fits the conversation without losing your personal voice.
 
-1. Post ka text, author, headline, existing comments, chat history ya profile padh leta hai
-2. Post ko analyze karke best mood suggest karta hai (hiring, achievement, sad news, question...)
-3. Aap mood chunte ho (16 moods + apna custom mood), length, language, emoji
-4. 1-3 drafts banata hai. Edit karo, Shorter / Longer / Redo karo, phir **Insert** dabao
-5. Send / Post aap khud dabate ho (extension kabhi auto-send nahi karta)
+With a single click—or the `Alt+Shift+L` shortcut—you can open the Commenta assistant beside supported LinkedIn text fields.
 
-## Install (2 minute)
-1. Chrome mein `chrome://extensions` kholo
-2. Upar right mein **Developer mode** ON karo
-3. **Load unpacked** dabao aur project folder chuno
-4. Settings page khud khulega: provider chuno, API key paste karo, **Test connection** dabao, **Save**
-5. linkedin.com kholo, kisi comment/message box par click karo, **✨ AI** dabao
+## How It Works
 
-Bina API key ke sirf simple offline templates chalte hain. AI-generated drafts ke liye supported provider ki API key zaroori hai.
+1. **Understands the context** — Reads relevant post content, author details, existing comments, chat history, or profile information.
+2. **Suggests a suitable mood** — Analyzes the context and can recommend an appropriate comment mood.
+3. **Lets you personalize your response** — Choose a mood, response length, language, and emoji preference, or create a custom mood.
+4. **Generates draft options** — Get 1–3 suggestions, then edit, shorten, expand, or regenerate them.
+5. **Keeps you in control** — Insert the response when it feels right. Commenta never automatically sends or publishes anything on your behalf.
 
-## AI Providers & API Configuration
+## Key Features
 
-Commenta ko different AI providers ke saath use kiya ja sakta hai, depending on the provider options and API configuration available in the extension:
+- **16 Comment Moods:** Friendly, Professional, Congratulate, Enthusiastic, Supportive, Empathetic, Thoughtful, Curious, Witty, Grateful, Short & Crisp, Politely Disagree, Motivational, Networking, Soft Outreach, and Humble.
+- **Custom Moods:** Create a mood that matches the tone you want.
+- **Multiple LinkedIn Use Cases:** Draft comments, replies, chat messages, connection notes, and posts.
+- **Multiple Languages:** Match the original language or choose English, Hindi, Hinglish, Urdu, or Roman Urdu.
+- **Polish My Draft:** Improve your own draft while keeping the selected mood in mind.
+- **My Angle:** Add your own perspective or key points to guide the generated response.
+- **Context-Aware Suggestions:** Use existing comments to help avoid repetitive responses.
+- **Personal Voice:** Add profile details and writing preferences to make suggestions feel more like you.
+- **Conversation History:** Revisit previous drafts.
+- **Quick Access:** Generate a draft from selected text using the right-click menu or use the popup for a quick draft.
+- **Comfortable Interface:** Includes dark mode and a draggable assistant panel.
 
-- **Groq** – Groq API ke saath tested; project mein successfully use hua aur achhe results diye.
-- **OpenAI** – OpenAI API.
-- **Google Gemini** – Gemini API.
-- **Anthropic Claude** – Claude API.
-- **Custom API** – apna custom API endpoint configure kiya ja sakta hai, agar woh extension ke supported request format ke compatible ho.
+## AI Providers & API Support
 
-Aap apne use case, API access aur preference ke mutabiq provider select kar sakte hain. Har provider ke liye uski apni API key aur applicable usage limits/pricing ho sakti hai. API key ko kabhi public repository ya source code mein commit na karein.
+Commenta is designed to work with different AI providers, giving you the flexibility to choose the service that best fits your needs.
 
-## Features
-- 16 moods: Friendly, Professional, Congratulate, Enthusiastic, Supportive, Empathetic, Thoughtful, Curious, Witty, Grateful, Short & Crisp, Politely Disagree, Motivational, Networking, Soft Outreach, Humble + custom mood
-- Comment, reply to a comment, chat message, connection note (300/200 char limit respect), new post
-- Languages: match their language, English, Hindi, Hinglish, Urdu, Roman Urdu
-- "Polish my draft": aapka likha hua draft mood ke hisaab se sudhaar deta hai
-- "My angle": apni baat batao, AI usi ko shaamil karta hai
-- Bad news par kabhi cheerful/witty nahi hota
-- Existing comments dekhta hai taaki repeat na ho
-- Profile (naam, role, voice, avoid-words) taaki aap jaisa sound kare aur jhooth na bole
-- History tab, text select karke right-click draft, popup mein quick draft
-- Dark mode, draggable panel
+Depending on the provider configuration supported by your setup, you can connect:
 
-## Privacy
-API key sirf Chrome local storage mein rehti hai aur background worker se seedha selected provider ko jaati hai. Post text sirf aapke chune hue AI provider ko bheja jaata hai jab aap Generate dabate ho. Apni API key ko kisi ke saath share na karein aur GitHub par commit na karein.
+- **Groq** — Successfully tested with the Groq API during development, delivering very good results.
+- **OpenAI** — Connect using an OpenAI API key.
+- **Google Gemini** — Use the Gemini API.
+- **Anthropic Claude** — Use the Claude API.
+- **Custom API** — Configure your own API endpoint when it is compatible with Commenta's supported request format.
 
-## Limitations
-LinkedIn apna HTML badalta rehta hai. Agar kabhi context nahi mile to panel ke "What I read" box mein text paste kar sakte ho; baaki sab chalta rahega.
+You can choose a provider based on your preferences, API access, and usage requirements. Each provider may have its own pricing, rate limits, and terms.
+
+**Note:** You must provide your own API key for the provider you choose. Never share your API key or commit it to a public repository.
+
+## Installation
+
+1. Open `chrome://extensions` in Google Chrome.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the Commenta project folder.
+5. Open the extension's settings, choose an available provider, enter your API key, and use **Test connection**.
+6. Save your settings, visit LinkedIn, and click the **✨ AI** button beside a supported text field.
+
+Basic offline templates may be available without an API key. AI-powered generation requires a valid API key from a supported provider.
+
+## Privacy & User Control
+
+Your API key is stored in Chrome's local storage and is used by the extension's background worker to communicate with your selected provider. Relevant text is sent to that provider when you request AI generation.
+
+Commenta does not automatically publish or send generated content. You review and insert the response yourself, and you remain in control of what gets posted.
+
+## Known Limitations
+
+LinkedIn may update its page structure, which can affect how extensions detect text fields and read page context. If Commenta cannot detect the relevant context, you can paste the text into the **What I read** field and continue generating a draft.
+
+---
+
+**Built to make meaningful LinkedIn conversations easier—one thoughtful response at a time.**

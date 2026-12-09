@@ -137,7 +137,7 @@
 
   function createFab(editor) {
     const btn = h('button', {
-      class: 'fab', title: 'Mood Reply AI (Alt+Shift+L)',
+      class: 'fab', title: 'Commenta (Alt+Shift+L)',
       onMousedown: (e) => e.preventDefault(),
       onClick: (e) => { e.preventDefault(); e.stopPropagation(); openPanel({ editor }); }
     }, '✨ AI');
@@ -317,7 +317,7 @@
       if (kind === 'comment' || kind === 'reply') return extractPostContext(editor, kind === 'reply');
       if (kind === 'message') return extractMessageContext(editor);
       if (kind === 'connect') return extractProfileContext(editor);
-    } catch (e) { console.warn('[Mood Reply AI] context scan failed', e); }
+    } catch (e) { console.warn('[Commenta] context scan failed', e); }
     return emptyCtx();
   }
 
@@ -377,9 +377,9 @@
   function buildPanel() {
     const R = state.refs = {};
     const ref = (id, el) => (R[id] = el);
-    const panel = h('div', { class: 'panel', role: 'dialog', 'aria-label': 'Mood Reply AI', hidden: true, onKeydown: (e) => { if (e.key === 'Escape') closePanel(); e.stopPropagation(); }, onKeyup: (e) => e.stopPropagation(), onKeypress: (e) => e.stopPropagation() },
+    const panel = h('div', { class: 'panel', role: 'dialog', 'aria-label': 'Commenta', hidden: true, onKeydown: (e) => { if (e.key === 'Escape') closePanel(); e.stopPropagation(); }, onKeyup: (e) => e.stopPropagation(), onKeypress: (e) => e.stopPropagation() },
       h('div', { class: 'hdr', onMousedown: startDrag },
-        h('div', { class: 'ttl' }, h('span', null, '✨'), h('b', null, 'Mood Reply AI'), ref('kindChip', h('span', { class: 'chip' }, 'Comment'))),
+        h('div', { class: 'ttl' }, h('span', null, '✨'), h('b', null, 'Commenta'), ref('kindChip', h('span', { class: 'chip' }, 'Comment'))),
         h('div', { class: 'hbtns' },
           h('button', { title: 'Settings', onClick: () => send({ type: 'openOptions' }) }, '⚙'),
           h('button', { title: 'Close (Esc)', onClick: closePanel }, '✕'))),

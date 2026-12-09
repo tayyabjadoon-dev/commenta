@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Mood Reply AI",
+  "version": "1.0.0",
+  "description": "Reads a LinkedIn post, chat or profile and drafts comments, replies, messages, connection notes and posts in the mood you pick. You review and send.",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Mood Reply AI",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["shared/moods.js", "content/styles.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Open Mood Reply AI for the focused text box"
+    }
+  }
+}

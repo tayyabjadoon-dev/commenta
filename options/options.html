@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood Reply AI · Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>✨ Mood Reply AI <small>settings</small></h1>
+    <p class="lead">Your key stays on this computer (Chrome local storage) and is only used by the extension's background worker to call the provider you choose. It is never sent to LinkedIn or to anyone else.</p>
+
+    <section>
+      <h2>1 · AI provider</h2>
+      <label>Provider
+        <select id="provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="custom">Custom (OpenAI-compatible: OpenRouter, Groq, Ollama…)</option>
+        </select>
+      </label>
+      <label>API key <span class="mut" id="keyHint"></span>
+        <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="Paste your API key">
+      </label>
+      <label>Model <span class="mut">(editable, so you can switch when new models appear)</span>
+        <input type="text" id="model" spellcheck="false">
+      </label>
+      <label id="baseWrap" hidden>Base URL <span class="mut">e.g. https://openrouter.ai/api/v1 or http://localhost:11434/v1</span>
+        <input type="text" id="baseUrl" spellcheck="false" placeholder="https://…/v1">
+      </label>
+      <label>Creativity <span class="mut" id="tempVal"></span>
+        <input type="range" id="temperature" min="0" max="1" step="0.05">
+      </label>
+      <div class="row">
+        <button id="test" class="ghost">Test connection</button>
+        <span id="testOut" class="mut"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Defaults</h2>
+      <div class="grid">
+        <label>Mood <select id="mood"></select></label>
+        <label>Length <select id="length"><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option></select></label>
+        <label>Language <select id="language"></select></label>
+        <label>Emoji <select id="emoji"><option value="none">None</option><option value="few">A few</option><option value="more">More</option></select></label>
+        <label>Variants <select id="variants"><option>1</option><option>2</option><option>3</option></select></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="autoSuggestMood"> Auto-pick the mood that fits the post</label>
+        <label><input type="checkbox" id="askQuestion"> End with a question</label>
+        <label><input type="checkbox" id="useName"> Use their first name</label>
+        <label><input type="checkbox" id="hashtags"> Hashtags on posts</label>
+        <label><input type="checkbox" id="enabled"> Show the ✨ AI button on LinkedIn</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · About you <span class="mut">(makes drafts sound like you and stay truthful)</span></h2>
+      <div class="grid">
+        <label>Your name <input type="text" id="p_name"></label>
+        <label>Role <input type="text" id="p_role"></label>
+        <label>Company <input type="text" id="p_company"></label>
+        <label>Industry <input type="text" id="p_industry"></label>
+      </div>
+      <label>About you <span class="mut">(1-2 lines the AI may rely on)</span>
+        <textarea id="p_about" rows="2"></textarea>
+      </label>
+      <label>Your voice <span class="mut">e.g. "direct, a little humorous, short sentences, no emojis at work"</span>
+        <textarea id="p_voice" rows="2"></textarea>
+      </label>
+      <label>Words / phrases to never use
+        <input type="text" id="p_avoid" placeholder="e.g. synergy, circle back, rockstar">
+      </label>
+    </section>
+
+    <div class="save">
+      <button id="save" class="primary">Save settings</button>
+      <span id="saved" class="mut"></span>
+      <button id="clearHist" class="ghost">Clear history</button>
+    </div>
+
+    <section class="notes">
+      <h2>Good to know</h2>
+      <ul>
+        <li>The extension only <b>drafts</b>: it puts text in the box and you press Send / Post yourself. Automating LinkedIn actions can get an account restricted, so this is deliberately not automated.</li>
+        <li>Without an API key you get simple offline templates. For accurate, specific drafts add a key.</li>
+        <li>Keyboard shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (change it at chrome://extensions/shortcuts).</li>
+      </ul>
+    </section>
+  </main>
+  <script src="../shared/moods.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

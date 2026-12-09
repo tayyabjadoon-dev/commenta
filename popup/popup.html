@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood Reply AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">✨</span><b>Mood Reply AI</b></div>
+    <label class="switch" title="Show the ✨ AI button on LinkedIn">
+      <input type="checkbox" id="enabled"><span>On LinkedIn</span>
+    </label>
+  </header>
+
+  <div id="status" class="status"></div>
+
+  <section>
+    <button id="openPanel" class="primary">Open panel on this LinkedIn page</button>
+    <p class="hint">Tip: click a comment / message box on LinkedIn and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>. Select text on a page and right-click for “draft a reply”.</p>
+  </section>
+
+  <section>
+    <h3>Quick draft (works anywhere)</h3>
+    <textarea id="src" rows="4" placeholder="Paste a post, a message or a profile text here…"></textarea>
+    <div class="row">
+      <select id="kind">
+        <option value="comment">Comment</option>
+        <option value="message">Message</option>
+        <option value="reply">Reply</option>
+        <option value="connect">Connect note</option>
+      </select>
+      <select id="mood"></select>
+    </div>
+    <div class="row">
+      <select id="lang"></select>
+      <select id="len"><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option></select>
+    </div>
+    <button id="go" class="primary">Generate</button>
+    <div id="out"></div>
+  </section>
+
+  <footer><a href="#" id="settings">⚙ Settings &amp; API key</a></footer>
+  <script src="../shared/moods.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

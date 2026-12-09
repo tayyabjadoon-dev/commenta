@@ -2,125 +2,101 @@
 
 ### AI-Powered LinkedIn Comment Generator
 
-Commenta is an AI-powered LinkedIn comment generator designed to help users write meaningful, engaging, and relevant comments without spending too much time thinking about what to say.
+Commenta is a browser extension that helps you write relevant LinkedIn comments with the help of AI. Add or use the text of a LinkedIn post, choose the comment mood you want, and generate a response that fits the post and your preferred tone.
 
-Simply paste a LinkedIn post caption, select your preferred comment mood, and generate an AI-powered response that matches the context and tone of the original post.
-
-Our goal is to make professional engagement easier, faster, and more natural.
+The goal is to make writing LinkedIn comments quicker while keeping engagement thoughtful and authentic.
 
 ## ✨ Features
 
-- **AI-Powered Comment Generation:** Generate relevant comments based on LinkedIn post captions.
-- **Multiple Comment Moods:** Choose a mood that matches your personality and communication style.
-- **Context-Aware Responses:** Generate comments according to the content of a LinkedIn post.
-- **Time Saving:** Reduce the time spent writing comments.
-- **Easy to Use:** A simple workflow for generating and copying comments.
-- **Professional Engagement:** Make meaningful interactions easier.
+- **AI-assisted comment generation** — create comment suggestions based on LinkedIn post content.
+- **Comment moods** — choose the mood that best fits the conversation.
+- **LinkedIn-focused workflow** — designed to support the LinkedIn browsing experience.
+- **Extension popup** — access the extension's main interface.
+- **Options page** — configure the settings provided by the extension.
+- **Context scripts and background functionality** — separate extension responsibilities into dedicated files and folders.
+
+> The exact features and available comment moods depend on the current implementation in the source code.
 
 ## 🎭 Comment Moods
 
-Commenta offers different moods to help users express themselves in different ways.
+Commenta lets users choose a mood for the generated comment. The selected mood guides the tone and style of the response while the comment should remain relevant to the original LinkedIn post.
 
-Examples include:
+Use the moods available in the extension. Review the generated text before posting to make sure it reflects what you actually want to say.
 
-| Mood | Description |
+## 📁 Project Structure
+
+The repository keeps the existing project structure:
+
+```text
+commenta/
+├── content/
+├── icons/
+├── options/
+├── popup/
+├── background.js
+├── manifest.json
+└── README.md
+```
+
+| File / Folder | Purpose |
 |---|---|
-| Professional | Formal, polished, and business-oriented comments. |
-| Friendly | Warm, natural, and conversational comments. |
-| Funny | Lighthearted and humorous comments when appropriate. |
-| Supportive | Positive, encouraging, and motivating comments. |
-| Insightful | Thoughtful comments that add value to discussions. |
-| Appreciative | Comments that express gratitude and appreciation. |
-| Short | Concise and straight-to-the-point comments. |
+| `content/` | Content-script files used for page interaction. |
+| `icons/` | Icons used by the browser extension. |
+| `options/` | Extension settings interface and related files. |
+| `popup/` | Popup interface shown when opening the extension. |
+| `background.js` | Background logic for the extension. |
+| `manifest.json` | Extension metadata, permissions, and entry-point configuration. |
+| `README.md` | Project overview and setup instructions. |
 
-*The available moods should reflect the moods implemented in the application.*
+## 🚀 Installation (Load Unpacked)
 
-## 🚀 How It Works
+1. Clone or download this repository.
+2. Open Google Chrome and visit `chrome://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the Commenta project folder that contains `manifest.json`.
+6. The Commenta extension should appear in your extensions list.
 
-1. Copy the caption or text of a LinkedIn post.
-2. Open Commenta.
-3. Paste the post into the input field.
-4. Select your preferred comment mood.
-5. Generate your AI-powered comment.
-6. Review and copy the generated response.
-7. Paste it into LinkedIn if it reflects your thoughts.
+If you use another Chromium-based browser, follow its instructions for loading an unpacked extension.
 
-## 🎯 Project Goal
+## 🧭 How to Use
 
-Commenta aims to help students, professionals, creators, job seekers, and LinkedIn users engage with content more efficiently.
+1. Open LinkedIn and find a post you want to respond to.
+2. Open Commenta using the browser's extension toolbar.
+3. Follow the extension interface to provide or select the post content.
+4. Choose your preferred comment mood.
+5. Generate a comment.
+6. Review the suggestion and edit it if needed before posting.
 
-Instead of struggling to find the right words, users can generate relevant comments that match their preferred mood while maintaining authentic professional interactions.
+The exact interface steps may vary with the current version of the extension.
 
-## 🛠️ Tech Stack
+## 🛠️ Built With
 
-The technology stack depends on the current implementation of the project.
+Commenta's repository is organized as a browser extension using JavaScript-based extension files and separate interface folders. Refer to `manifest.json` and the source files for the exact browser compatibility, APIs, and implementation details.
 
-Update this section with the actual technologies used:
+## 🔐 Privacy and Security
 
-- Frontend:
-- Backend:
-- Programming Language:
-- AI Model / API:
-- Database:
-- Other Tools:
+- Do not commit API keys, access tokens, or other secrets.
+- Keep private configuration out of version control.
+- Review the permissions declared in `manifest.json`.
+- Review AI-generated text before sharing it.
 
-## 📦 Installation
+## 🔮 Possible Future Improvements
 
-Clone the repository:
-
-```bash
-git clone https://github.com/tayyabjadoon-dev/commenta.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd commenta
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server using the command configured in your project.
-
-For example:
-
-```bash
-npm run dev
-```
-
-## 📖 Documentation
-
-- [Features](docs/FEATURES.md)
-- [Comment Moods](docs/MOODS.md)
-- [Usage Guide](docs/USAGE.md)
-- [Contributing Guidelines](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-
-## 🔮 Future Improvements
-
-- More customizable comment moods.
+- Additional comment moods.
 - Multiple comment suggestions.
-- Adjustable comment length.
-- Support for multiple languages.
-- Personalized writing preferences.
-- Improved AI context understanding.
-- Better user experience.
+- Comment length controls.
+- More language options.
+- Custom mood instructions.
+- Improved personalization.
+
+These are ideas for future development, not claims about currently implemented features.
 
 ## ⚠️ Disclaimer
 
-Commenta is an independent productivity tool and is not affiliated with, endorsed by, or officially connected to LinkedIn.
+Commenta is an independent project and is not affiliated with, endorsed by, or officially connected to LinkedIn.
 
-AI-generated comments should always be reviewed before publishing. Users are responsible for ensuring that their comments genuinely represent their thoughts.
-
-## 🤝 Contributing
-
-Contributions, bug reports, feature requests, and suggestions are welcome.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+Users are responsible for reviewing generated comments and following LinkedIn's terms and community guidelines.
 
 ## 👨‍💻 Author
 
@@ -130,7 +106,7 @@ GitHub: [@tayyabjadoon-dev](https://github.com/tayyabjadoon-dev)
 
 ## ⭐ Support
 
-If you find Commenta useful, consider giving this repository a star!
+If you find Commenta useful, consider giving the repository a star.
 
 ---
 

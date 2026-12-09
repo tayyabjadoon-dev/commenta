@@ -163,7 +163,7 @@ chrome.runtime.onInstalled.addListener(async function (details) {
   if (!o[SKEY]) await chrome.storage.local.set({ [SKEY]: LMR.mergeSettings({}) });
   chrome.contextMenus.removeAll(function () {
     chrome.contextMenus.create({
-      id: 'lmr-selection', title: 'Mood Reply AI: draft a reply to “%s”', contexts: ['selection'],
+      id: 'lmr-selection', title: 'Commenta: draft a reply to “%s”', contexts: ['selection'],
       documentUrlPatterns: ['https://www.linkedin.com/*']
     });
   });

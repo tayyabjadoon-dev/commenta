@@ -11,11 +11,23 @@ LinkedIn ke comment box, reply box, chat box, connection-note box aur post box k
 ## Install (2 minute)
 1. Chrome mein `chrome://extensions` kholo
 2. Upar right mein **Developer mode** ON karo
-3. **Load unpacked** dabao aur yeh folder (`linkedin-mood-reply-ai`) chuno
+3. **Load unpacked** dabao aur project folder chuno
 4. Settings page khud khulega: provider chuno, API key paste karo, **Test connection** dabao, **Save**
 5. linkedin.com kholo, kisi comment/message box par click karo, **✨ AI** dabao
 
-Bina API key ke sirf simple offline templates chalte hain. Accurate drafts ke liye key zaroori hai (Anthropic, OpenAI, Gemini ya koi OpenAI-compatible endpoint jaise OpenRouter, Groq, Ollama).
+Bina API key ke sirf simple offline templates chalte hain. AI-generated drafts ke liye supported provider ki API key zaroori hai.
+
+## AI Providers & API Configuration
+
+Commenta ko different AI providers ke saath use kiya ja sakta hai, depending on the provider options and API configuration available in the extension:
+
+- **Groq** – Groq API ke saath tested; project mein successfully use hua aur achhe results diye.
+- **OpenAI** – OpenAI API.
+- **Google Gemini** – Gemini API.
+- **Anthropic Claude** – Claude API.
+- **Custom API** – apna custom API endpoint configure kiya ja sakta hai, agar woh extension ke supported request format ke compatible ho.
+
+Aap apne use case, API access aur preference ke mutabiq provider select kar sakte hain. Har provider ke liye uski apni API key aur applicable usage limits/pricing ho sakti hai. API key ko kabhi public repository ya source code mein commit na karein.
 
 ## Features
 - 16 moods: Friendly, Professional, Congratulate, Enthusiastic, Supportive, Empathetic, Thoughtful, Curious, Witty, Grateful, Short & Crisp, Politely Disagree, Motivational, Networking, Soft Outreach, Humble + custom mood
@@ -30,7 +42,7 @@ Bina API key ke sirf simple offline templates chalte hain. Accurate drafts ke li
 - Dark mode, draggable panel
 
 ## Privacy
-API key sirf Chrome local storage mein rehti hai aur background worker se seedha provider ko jaati hai. Post text sirf aapke chune hue AI provider ko bheja jaata hai jab aap Generate dabate ho.
+API key sirf Chrome local storage mein rehti hai aur background worker se seedha selected provider ko jaati hai. Post text sirf aapke chune hue AI provider ko bheja jaata hai jab aap Generate dabate ho. Apni API key ko kisi ke saath share na karein aur GitHub par commit na karein.
 
 ## Limitations
 LinkedIn apna HTML badalta rehta hai. Agar kabhi context nahi mile to panel ke "What I read" box mein text paste kar sakte ho; baaki sab chalta rahega.
